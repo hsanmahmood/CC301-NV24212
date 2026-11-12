@@ -1,6 +1,10 @@
 resource "aws_s3_bucket" "this" {
   bucket = "cc301-${var.env}-${lower(var.student_id)}-${var.purpose}"
 
+  lifecycle {
+    prevent_destroy = true
+  }
+
   tags = {
     Unit        = "CC301"
     Environment = var.env
