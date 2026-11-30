@@ -1,0 +1,24 @@
+Lab W6P23 - Where Secrets May Not Go
+Criterion 3.3
+
+Command verification
+--------------------
+terraform init: succeeded; the Random provider was initialized.
+terraform apply -auto-approve: succeeded; output displayed as <sensitive>.
+terraform output: value remained hidden as <sensitive>.
+terraform output -json: actual password appeared in plain text (value withheld).
+grep -n result terraform.tfstate: actual password was present in plain-text state (value withheld).
+
+Eight-value classification
+--------------------------
+1. AWS access key starting AKIA - NEVER - It is a credential that can authorize AWS API access.
+2. Bucket name `cc301-ab-assets` - SAFE - It identifies an S3 bucket and is not an authentication secret.
+3. `terraform.tfstate` - NEVER - It can contain sensitive resource values in readable state data.
+4. `.terraform.lock.hcl` - SAFE - It records provider versions and checksums, not secret values.
+5. `aws_session_token` from AWS Details - NEVER - It is temporary credential material that can authorize AWS API access.
+6. Tag value `Owner = ab` - SAFE - It is a non-authenticating resource label.
+7. `terraform.tfvars` containing a database password - NEVER - It stores a live credential in configuration input.
+8. `example.tfvars` containing placeholder values only - SAFE - Its values are nonfunctional examples, not credentials.
+
+What does sensitive = true actually protect?
+It protects against accidental disclosure in normal Terraform CLI display, but does not prevent access to the value in JSON output or Terraform state.
