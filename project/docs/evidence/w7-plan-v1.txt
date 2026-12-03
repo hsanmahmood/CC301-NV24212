@@ -3,7 +3,6 @@ Warning: Deprecated Parameter
 
 The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
 instead.
-Acquiring state lock. This may take a few moments...
 
 Terraform used the selected providers to generate the following execution
 plan. Resource actions are indicated with the following symbols:
@@ -59,6 +58,16 @@ Terraform will perform the following actions:
       + versioning (known after apply)
 
       + website (known after apply)
+    }
+
+  # module.bucket["archive"].aws_s3_bucket_public_access_block.this will be created
+  + resource "aws_s3_bucket_public_access_block" "this" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + restrict_public_buckets = true
     }
 
   # module.bucket["archive"].aws_s3_bucket_versioning.this will be created
@@ -122,7 +131,7 @@ Terraform will perform the following actions:
       + website (known after apply)
     }
 
-  # module.bucket["photos"].aws_s3_bucket_public_access_block.this[0] will be created
+  # module.bucket["photos"].aws_s3_bucket_public_access_block.this will be created
   + resource "aws_s3_bucket_public_access_block" "this" {
       + block_public_acls       = true
       + block_public_policy     = true
@@ -193,6 +202,16 @@ Terraform will perform the following actions:
       + website (known after apply)
     }
 
+  # module.bucket["reports"].aws_s3_bucket_public_access_block.this will be created
+  + resource "aws_s3_bucket_public_access_block" "this" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + restrict_public_buckets = true
+    }
+
   # module.bucket["reports"].aws_s3_bucket_versioning.this will be created
   + resource "aws_s3_bucket_versioning" "this" {
       + bucket = (known after apply)
@@ -204,7 +223,7 @@ Terraform will perform the following actions:
         }
     }
 
-Plan: 7 to add, 0 to change, 0 to destroy.
+Plan: 9 to add, 0 to change, 0 to destroy.
 
 Changes to Outputs:
   + bucket_names = {
@@ -217,8 +236,8 @@ Changes to Outputs:
 
 Note: You didn't use the -out option to save this plan, so Terraform can't
 guarantee to take exactly these actions if you run "terraform apply" now.
-Date: 2026-11-02
+
 Command: terraform plan -var-file=example.tfvars -no-color
-Summary: Plan: 7 to add, 0 to change, 0 to destroy.
-Expected or risky: Expected. Three buckets, three versioning settings and one public access block for photos match the design. Nothing is replaced, so no data is destroyed.
-Action: Saved as evidence. Not applied.
+Summary: Plan: 9 to add, 0 to change, 0 to destroy.
+Expected or risky: Expected; three bucket instances and their dependent resources are planned, with nothing destroyed.
+Action: Saved as evidence; not applied.

@@ -1,0 +1,24 @@
+
+Warning: Deprecated Parameter
+
+The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+instead.
+
+Planning failed. Terraform encountered an error while generating this plan.
+
+
+Error: Invalid value for variable
+
+  on variables.tf line 1:
+   1: variable "env" {
+    ├────────────────
+    │ var.env is "staging"
+
+env must be dev or prod.
+
+This was checked by the validation rule at variables.tf:5,3-13.
+
+Command: terraform plan -var-file=example.tfvars -var env=staging -no-color
+Summary: Input validation rejected env="staging"; only dev or prod is permitted.
+Expected or risky: Expected rejection; unsupported environments must not produce an infrastructure plan.
+Action: Saved as evidence; no changes applied.

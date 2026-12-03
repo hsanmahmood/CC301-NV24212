@@ -21,13 +21,13 @@ bucket -> public access block
 `env` accepts only `dev` or `prod`. `student_id` changes between environments.
 `aws_region` is configurable with a default of `us-east-1`.
 
-## 4. Names and tags
+## 4. Question 4: Names and tags
 
-Names use `cc301-${env}-${student_id}-${purpose}`:
+Names use `cc301-${env}-${lower(student_id)}-${purpose}`:
 
-- reports: `cc301-dev-NV24212-reports`
-- photos: `cc301-dev-NV24212-photos`
-- archive: `cc301-dev-NV24212-archive`
+- reports: `cc301-dev-nv24212-reports`
+- photos: `cc301-dev-nv24212-photos`
+- archive: `cc301-dev-nv24212-archive`
 
 Every bucket has `Unit = "CC301"`, `Environment = var.env`, `Owner = var.student_id`, and `ManagedBy = "Terraform"`.
 
@@ -39,3 +39,5 @@ The bucket lifecycle uses `prevent_destroy` to stop Terraform from deleting data
 ## Repetition choice
 
 I use `for_each` because each bucket has a name and the league may drop one later. With `count`, removing one from the middle would shift later buckets and could replace their files. The module locals also define the shared name, tags, and versioning status once instead of repeating those expressions in resource blocks.
+
+The module instances have used `for_each` since the project was created, so no address migration or `moved` block is needed.
